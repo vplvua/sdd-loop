@@ -74,17 +74,22 @@ and CLAUDE.md keeps only what acts in every session.
 Throughout the slice: every session that works on it has a row in the
 session ledger `<cyclesDir>/S-NN.sessions.md` (created by the PROPOSAL
 session, which writes the first row; appended at session start; cost
-filled by the owner's `claude --resume <id>` → `/cost` after the
-session closed — a finished session never stays open waiting for it;
+filled from the owner's `/cost`, typed in the session's own terminal
+right after its last answer and pasted into the NEXT session — the
+finished context never waits for it and is never woken by it;
 see the CLAUDE.md session-ledger rules). The close task in `tasks.md`
 SAYS so in its own words — "ledger cost cell left empty, session id
 in the handoff" — never "Close: `/cost`, tick …", and the handoff's
-`/cost` line is copy-ready and says WHERE the block goes: "`claude
---resume <id>` → `/cost` → paste into the first message of the NEXT
-session, not here" — a line that stops at `/cost` is pasted into the
-resumed session (field lesson: two slices in one week each woke a
-closed session 5½ h later for one ledger cell; both handoffs named the
-command and not the destination), and the ready first line of the next
+`/cost` line is copy-ready and says WHEN and WHERE: "type `/cost` in
+this terminal now, before closing it (a local command — it costs
+nothing), and paste the block with the id <id> into the first message
+of the NEXT session, not here" — a line that stops at `/cost` gets
+the block pasted into the finished session (field lesson: two slices
+in one week each woke a closed session 5½ h later for one ledger
+cell; both handoffs named the command and not the destination). The
+line never sends the owner to `claude --resume <id>` → `/cost`: a
+resumed process prints zero (field lesson: four of four resumes in a
+month; a handoff following the old rule asked for three more), and the ready first line of the next
 session ends with the slot `; /cost <id>: <paste the block>` — the
 cost then arrives with its id and the report, not as a separate
 reminder (field lesson: three retros in two repos left cells empty or
@@ -222,7 +227,7 @@ not a name), its commit and the install command.
    the first message of the NEXT session, which writes the design — a
    proposal never holds its context open over the owner's answers
    (field lesson: a proposal waited 2 h 23 min of its 5 h 19 min wall
-   on the answers — $8.81 for 19 min of API time). In a multi-repo slice the list is
+   on the answers — 8.81 USD for 19 min of API time). In a multi-repo slice the list is
    asked in the slice's FIRST proposal, before the producer's contract
    is fixed (field lesson: a chat slice took "day, not time" and "no
    polling" from parity with the old app; the owner's first look
@@ -403,7 +408,7 @@ not a name), its commit and the install command.
    reads the log — a rebuild after a failure is a new session too
    (field lesson: two cloud builds planned in one device session became
    six, `Monitor` events fed the context through every queue, both
-   sessions compacted — $27.75). A turn never ends BETWEEN the tasks of a group it was
+   sessions compacted — 27.75 USD). A turn never ends BETWEEN the tasks of a group it was
    asked to run: a turn ends on a question the owner must answer, on
    a gate (verify, review, archive) or on the group's last task — a
    stop after task N with "next is N+1" is a stall (field lesson:
@@ -412,8 +417,8 @@ not a name), its commit and the install command.
    next one starts (a pair that does not compile apart — together):
    a context that dies on a usage limit, a crash or a compaction keeps
    only what is in history (field lesson: a session hit the usage
-   limit with three tasks' code uncommitted — $12.58 into a tree the
-   next context re-read for $14.91). An owner look that covers several checks
+   limit with three tasks' code uncommitted — 12.58 USD into a tree the
+   next context re-read for 14.91 USD). An owner look that covers several checks
    gets a report line with one slot PER check (`icon: <PASS | remark>`,
    `toggles: …`), never one bare `<PASS | remark>` — a single slot
    comes back "PASS" about what the owner happened to look at (field
@@ -443,19 +448,40 @@ not a name), its commit and the install command.
    the freeze, not a note for the reviewer to rediscover; a note that
    is addressed to the review goes into the reviewer's prompt verbatim
    (field lesson: a window session 1 had seen came back as a medium —
-   a fix session of $7.88 and a delta pass; another handoff's "check
+   a fix session of 7.88 USD and a delta pass; another handoff's "check
    in review" never reached the prompt). A range with both an API and
    a panel, or past ~60 files, is reviewed in two passes, each with
-   its own list of files to read fully; the reviewer's COVERAGE block
+   its own list of files to read fully. A list holds ~10 files; past
+   that, split by KIND before splitting by module — the code against
+   the spec in one pass; the tests, e2e and device flows, spec deltas
+   and documents in another: at the tail of a code pass they are the
+   files nobody opens (field lesson: four reviews in two repos left
+   e2e specs, device flows and deltas unopened, a 20-file list among
+   them; the slice that gave the tests their own pass had a spec
+   scenario without a test found there). The prompt also lists the
+   paths the reviewing session holds uncommitted (`git status
+   --short` — its ledger, matrix, retro notes), so the reviewer does
+   not report the author's own documents as a parallel session. The
+   reviewer's COVERAGE block
    (read fully / as diff / not opened, what it ran) goes into the
-   retro, and a file it did not open is not reviewed.
+   retro, and a file it did not open is not reviewed. A mutant the
+   reviewer names under "Mutants not run" (the harness refused the
+   edit) is run by the reviewing session — copy aside, mutate, run,
+   copy back — and its result line goes into the dispositions; a
+   review with no mutant run by anyone says so in the retro.
    The start is the slice's FIRST commit — the first commit of the
    change's tasks (task 1.1), whatever its prefix: a `docs` PRD edit or
    a `test`/`chore` capture of real responses counts, the first `feat`
    is NOT the anchor — recorded in session 1's handoff; never the start
    of the session running the review, and
    the `^` is mandatory: `git diff a..b` excludes `a`. The end is the
-   trunk HEAD as the reviewing session found it; that session's own
+   trunk HEAD after the DoD sweep is green — the HEAD the reviewing
+   session found, unless its own sweep finds a red: that fix is
+   committed BEFORE the freeze line is written and is inside the
+   range, so the review task says "the head after the DoD sweep",
+   never "the head before this session" (field lesson: a closing
+   session's sweep found a red the task line had frozen out, and the
+   task was rewritten on the fly). That session's own
    ledger row / handoff commit is docs-only, lands AFTER the end SHA
    and stays outside the range (its SHA exists before the freeze line
    is written) — no code commits until the verdict lands (field lesson:

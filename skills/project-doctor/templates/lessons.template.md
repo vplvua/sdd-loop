@@ -37,7 +37,13 @@ marked a hypothesis for the device session to measure, never stated
 as fact. A fact about a third party that an owner task stands on (the
 client's legal form, whose name an account is in, what the owner can
 do in the client's system directly) is an item of the same list,
-never an assumption.
+never an assumption. A question that asks the owner to choose between
+two sources (a design frame against a token, a canvas against the
+build) names what each option LOOKS like, measured before asking — a
+heading that breaks into two lines, a row that scrolls — not only the
+numbers (field lesson: "28/34 in the frame, the token stays 40/44"
+was answered one way and reversed at the first look, two sessions
+later).
 
 ## Task list and handoffs
 
@@ -57,10 +63,12 @@ equivalent), a task for the owner, or the session's handoff.
   "Close: `/cost`": a session follows its task line over CLAUDE.md
   (field lesson: with "Close: `/cost`" in every block, seven sessions
   of eight waited 13–29 min each for the paste). The handoff's `/cost`
-  line is copy-ready and names the destination: "`claude --resume
-  <id>` → `/cost` → paste into the first message of the NEXT session,
-  not here" — a line that stops at `/cost` gets the block pasted into
-  the resumed session (field lesson: two closed sessions in one week
+  line is copy-ready and names when and where: "type `/cost` in this
+  terminal now, before closing it, and paste the block with the id
+  <id> into the first message of the NEXT session, not here" — never
+  "`claude --resume <id>` → `/cost`", which prints zero; a line that
+  stops at `/cost` gets the block pasted into the finished session
+  (field lesson: two closed sessions in one week
   were woken 5½ h later for one cell; both handoffs named the command,
   neither the destination).
 - The handoff's "Next" names the COMMAND that opens the next session
@@ -89,13 +97,37 @@ equivalent), a task for the owner, or the session's handoff.
   ("owner task" / "agent task, device session") (field lesson: "where
   do I read these steps?" was the first message of a session; an
   agent's task named by number was read by the owner as theirs).
+- An item of the owner's look that is not standing on the screen gets
+  what it needs to be answered. A state that appears only after a
+  gesture (a hidden user, a ban, an empty list) names the steps to it
+  on the owner's device, or says "frame N is enough"; an item that is
+  not a screen at all (a list of texts, a decision) has its own slot
+  with the form of its answer, never the shared `<accept | what to
+  change>` (field lesson: "what am I supposed to answer on item 8?"
+  and "should I already be able to block someone?" — the second
+  typed into a closed session).
+- The report slot of an action in a third-party console (a store
+  submission, a review request) asks for the state in the console's
+  OWN words and a screenshot of the page that shows it; the agent
+  reads the frame against the report before recording it (field
+  lesson: "submitted for review 14:14" came over a frame showing an
+  empty draft, 0 items; in another release the frames arrived under
+  the wrong slot and half the report was missing). A text the owner
+  pastes into a console field is written against that field's limit,
+  cited from the vendor's help or read from the form, and a test
+  holds its length (field lesson: 1829 characters for a field of 500,
+  found by the owner in the middle of the form).
 - An owner task on a shared environment (staging) is planned after
   READING that environment's data and names it: which record, which
   account, which environment the owner's client reads. No data there →
   the task gets a preparation step or is not planned (field lesson: a
   task needed records staging did not have; the owner's app read a
   different environment than the change lived on). Logging in to it
-  is a permission like a write. A record id in the owner's command is
+  is a permission like a write. A step that WRITES to production
+  names the account to write from, the test organisation, and what on
+  the screen confirms both before the write (field lesson: a test
+  photo from the owner's own number would have gone to real
+  neighbours; only a second review pass saw it). A record id in the owner's command is
   read from the environment when the task is written, never from a
   previous slice's record, and the command starts with a read-only
   step printing that id for the owner to compare (field lesson: an
@@ -159,10 +191,11 @@ The review range is frozen as `<first slice commit>^..<end SHA>`:
   (`docs`/`test`/`chore` included, not the first `feat`), recorded in
   session 1's handoff — not the reviewing session's start. The `^` is
   there because `git diff a..b` excludes `a`.
-- The end is an explicit SHA, never `..HEAD` — the trunk HEAD before
-  the reviewing session opened; that session's ledger/handoff commit is
-  docs-only and lands after the end SHA, outside the range. No code
-  commits until the verdict lands.
+- The end is an explicit SHA, never `..HEAD` — the trunk HEAD after
+  the DoD sweep is green: a red the reviewing session's own sweep finds
+  is fixed and committed before the freeze, inside the range. That
+  session's ledger/handoff commit is docs-only and lands after the end
+  SHA, outside the range. No code commits until the verdict lands.
 - After a BLOCK the fix commits get their own follow-up pass from the
   previous end SHA, chained until PASS.
 - A fix is proven red-before on the exact line the finding named and
@@ -176,6 +209,11 @@ The review range is frozen as `<first slice commit>^..<end SHA>`:
 - A doubt an implementing session saw and left (a race window, "is
   this a defect?") is a task or an owner question before the freeze; a
   note addressed to the review goes into the reviewer's prompt
-  verbatim. The reviewer's COVERAGE block goes into the retro: a file
-  it did not open is not reviewed, and a range with two applications
-  or past ~60 files is two passes.
+  verbatim, with the paths the reviewing session holds uncommitted.
+  The reviewer's COVERAGE block goes into the retro: a file it did not
+  open is not reviewed, and a range with two applications or past ~60
+  files is two passes. A "read fully" list holds ~10 files; past that,
+  the code goes in one pass and the tests, e2e flows and spec deltas
+  in another (field lesson: four reviews left exactly those unopened).
+  A mutant the reviewer names but could not run is run by the
+  reviewing session, its result in the dispositions.

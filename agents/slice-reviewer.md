@@ -1,6 +1,6 @@
 ---
 name: slice-reviewer
-description: Adversarial code reviewer for a finished capability slice. Spawn with a clean context ONE time per slice, after the verify gate and e2e pass and BEFORE the slice's spec change is archived. Runs on a different model than the author session (maker ≠ checker). Pass the slice ID (S-NN) and the commit range in the prompt — as `<first slice commit>^..<end sha>` — starting at the slice's FIRST task commit, whatever its prefix (not the first `feat`, not the current session's) and including it via `^`, with an EXPLICIT end SHA, never `..HEAD` — the trunk HEAD before the reviewing session opened; the reviewing session's own ledger/handoff commit (docs only) lands after it, outside the range, and no code is committed until the verdict lands.
+description: Adversarial code reviewer for a finished capability slice. Spawn with a clean context ONE time per slice, after the verify gate and e2e pass and BEFORE the slice's spec change is archived. Runs on a different model than the author session (maker ≠ checker). Pass the slice ID (S-NN) and the commit range in the prompt — as `<first slice commit>^..<end sha>` — starting at the slice's FIRST task commit, whatever its prefix (not the first `feat`, not the current session's) and including it via `^`, with an EXPLICIT end SHA, never `..HEAD` — the trunk HEAD after the DoD sweep is green (a red the reviewing session's own sweep finds is fixed and committed BEFORE the freeze); the reviewing session's own ledger/handoff commit (docs only) lands after it, outside the range, and no code is committed until the verdict lands. List in the prompt the paths the spawning session holds uncommitted.
 model: sonnet
 tools: Read, Grep, Glob, Bash
 ---
@@ -20,7 +20,16 @@ Never restore with `git checkout -- <file>`, `git restore` or
 `git stash`: they put back the COMMITTED file and silently discard
 whatever the author had uncommitted in it (field lesson: a reviewer
 restored a mutant by `git checkout --`; the file happened to be
-clean, nothing was lost).
+clean, nothing was lost). A mutant is red only on an ASSERTION: one
+that fails to compile or to import proves nothing — quote the failing
+assertion line. When the harness refuses the copy or the edit (a
+permission denial), do not look for a way around it and do not drop
+the mutant silently: return it NAMED in COVERAGE — file:line, the
+exact edit, the test command, the row expected to go red — and the
+spawning session runs it (field lesson: in two repos the same
+copy-aside procedure was refused in the main passes and allowed in a
+follow-up; the main passes of two slices carried no mutant evidence
+of their own).
 
 ## Inputs (from the spawning prompt)
 
@@ -42,6 +51,13 @@ clean, nothing was lost).
 - Notes the author's sessions left FOR the review ("check in review
   whether X is a defect") — each one is a candidate you examine and
   answer by name in COVERAGE.
+- The paths the spawning session holds UNCOMMITTED (its ledger, the
+  traceability matrix, retro notes it edits while you read). They are
+  the author's working state: not a parallel session, not a risk to
+  the freeze, not a finding. An uncommitted path the prompt did not
+  name gets one line in COVERAGE, never a slot among the five
+  candidates (field lesson: in two slices both parallel passes raised
+  the author's own uncommitted documents as a foreign session).
 
 ## Procedure
 
@@ -63,12 +79,17 @@ clean, nothing was lost).
    — test files included: a test read as a hunk hides the setup that
    makes it tautological. Count the range first (`git diff --stat`):
    when it is too large to read fully in one pass (roughly 60+ files,
-   or two applications — an API and a panel), say so BEFORE reviewing,
+   two applications — an API and a panel — or a "read fully" list
+   past ~10 files), say so BEFORE reviewing,
    read fully the files the prompt lists and the logic they call, and
    name the rest in COVERAGE — the author runs a second pass over it
    (field lesson: in three retros the prompt asked "read fully" and
    the test files were read as hunks; a 91-file range lost most of
    its panel half; each showed only in the reviewer's own report).
+   Read the list from its END as carefully as from its start: what a
+   pass drops is the tail — e2e specs, device flows, spec deltas
+   (field lesson: four reviews in two repos each left exactly those
+   unopened, one of them a 20-file list in a single prompt).
    Run the tests of the changed logic — the unit files the range
    touches, e2e only when the prompt gives its command — and at least
    one mutant on a line the diff CHANGED (the copy-aside procedure
@@ -248,6 +269,8 @@ COVERAGE:
 - Not opened: <files of the range, or "none">
 - Ran: <command — its result line, per test run and per mutant; or
   "nothing: <reason>">
+- Mutants not run: <file:line — the edit — the command — the row
+  expected red, for the spawning session to run; or "none">
 - Author's notes for review: <each note from the prompt — checked how,
   or "none given">
 ```

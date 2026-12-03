@@ -34,8 +34,9 @@ order — from general (state) to specific (specs):
 `{{VERIFY_COMMAND}}` is the blocking ritual; it runs automatically
 before every `git commit` via the sdd-loop hook. The hook fires BEFORE
 the whole command executes — never chain a fix with the commit
-(`fix … && git commit` verifies the unfixed tree); run fixes as a
-separate command first. Generated files bypass the format-on-edit hook
+(`fix … && git commit` verifies the unfixed tree, and the hook
+refuses any command with a step before the commit other than `cd` and
+`git add/status/diff/log`); run fixes as a separate command first. Generated files bypass the format-on-edit hook
 — after a spec archive or any generator, run the project formatter as
 a separate command before committing. E2e is intentionally NOT part of
 verify — run targeted e2e specs per slice. Lint fails on warnings
@@ -150,8 +151,9 @@ runs, owner, review, closing, all in one context); a 12 h session with
   side) ends the session: hand off instead of holding a large context.
 - A session whose work is done does NOT stay open for its `/cost` or
   for an owner verdict: it closes with the ledger cell empty and names
-  its id in the handoff; the owner fills the cell later via
-  `claude --resume <id>` → `/cost` (field lesson: a session idled
+  its id in the handoff; the owner types `/cost` in that terminal
+  before closing it — a local command, it wakes nothing — and pastes
+  the block into the NEXT session (field lesson: a session idled
   2 h 19 min for one pasted line, outlived the cache TTL and became
   the slice's most expensive one; another re-cached 147k tokens
   waiting for a verdict).
@@ -191,11 +193,15 @@ unrelated sessions cannot blur the retro's metrics:
   rendered shifted and the sum script read the wrong column). A model
   switch mid-session is recorded in the model cell (`A → B`).
 - At session start, read the ledger with the handoff: a CLOSED session
-  whose cost is still empty → ask the owner for
-  `claude --resume <id>` → `/cost`, naming the id (a session still
-  running in parallel is not a gap — ask if unsure). The owner pastes
+  whose cost is still empty → ask the owner for its
+  `/cost`, naming the id (a session still
+  running in parallel is not a gap — ask if unsure): typed in that
+  session's terminal if it is still open; `claude --resume <id>` →
+  `/cost` prints zero and is not a measurement — a session whose
+  terminal is gone gets `not measured: terminal closed before /cost`.
+  The owner pastes
   the block into the session that ASKED, together with that id — not
-  into the resumed session, where the paste wakes a finished context
+  into the finished session, where the paste wakes its context
   to write one cell. A `/cost` block carries no session id: it goes
   into the row whose id came with it, never by order or by "the third
   session" (the ledger also counts proposal and owner-probe rows);

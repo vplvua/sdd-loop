@@ -8,8 +8,9 @@ Two files per slice:
 
 - `S-NN.sessions.md` — the session ledger: created by the slice's
   proposal session, one row appended by every session that works on
-  the slice, cost filled by each session's close task or later via
-  `claude --resume <id>` → `/cost`. Template:
+  the slice, cost filled by the NEXT session from the `/cost` block the owner
+  took in the closing session's terminal (after `claude --resume` it
+  prints zero). Template:
 
 ```markdown
 # S-NN — sessions

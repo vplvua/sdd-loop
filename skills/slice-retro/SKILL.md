@@ -50,7 +50,14 @@ Skip this section when the retro runs inside the slice session.
     rejected (for `AskUserQuestion` — the questions asked) and the next
     owner turn: the escalation-quality signal;
   - verify-gate blocks: a `tool_result` with `PreToolUse` + `BLOCKED` +
-    the verify command, and the failing check — git cannot show them;
+    the verify command — git cannot show them. The script prints the
+    blocked command and the failing lines of the gate's output: name
+    the failing check of every block in the metrics, and count apart
+    the blocks whose command had steps chained before `git commit` —
+    those are a rule violation, not a red check (field lesson: the
+    script used to print the gate's hint, so seven blocks of one
+    slice went into its retro as "which check failed — not measured";
+    seven of the next slice's eight were one guard test);
   - model switches: `/model` commands and changes of `message.model`
     (a proposal on one model and an apply on another is a cost and a
     maker ≠ checker fact); the reviewer's model is `message.model` of
@@ -63,17 +70,24 @@ Skip this section when the retro runs inside the slice session.
     reports.
 - **Cost**: a session with no pasted `/cost` is priced from the
   transcript only as a floor, and not at all for models without known
-  rates — ask the user for `claude --resume <id>` → `/cost`, naming the
-  exact session id, and for the block to be pasted HERE together with
-  that id. A `/cost` block carries no session id: write it into the
+  rates — ask the user for its `/cost`, naming the exact session id:
+  typed in that session's own terminal if it is still open (a local
+  command, it wakes nothing), and the block pasted HERE together with
+  that id. A session whose terminal is gone stays `not measured`,
+  with the transcript floor. A `/cost` block carries no session id: write it into the
   row whose id came with it, never by order or by an ordinal ("the
   third session" — the ledger also counts proposal and owner-probe
   rows); two blocks or no id → ask. Check the block's model and wall
   duration against the row before writing. A block from a resumed
-  session that reads `$0.0000` is not a measurement: the cell gets
+  session whose total reads zero (`0.0000` dollars) is not a
+  measurement: the cell gets
   `not measured: /cost after resume printed 0` and the transcript
-  floor, marked as an estimate (field lesson: two closed sessions in a
-  row answered zero after `claude --resume`).
+  floor, marked as an estimate (field lesson: every `/cost` typed
+  after `claude --resume` — four of four in a month — printed zero;
+  the blocks taken in the still-open terminal were whole). Never write a dollar
+  sign followed by a digit in a skill body: the harness reads it as an
+  argument placeholder (field lesson: this very line reached a retro
+  session as "reads `<slice id>.0000`").
 - **Privacy**: the retro artifact quotes owner turns sparingly (the
   words that carry the lesson) and never pastes raw transcript content.
 
@@ -123,14 +137,14 @@ Record in the artifact, marking estimates as estimates:
 - **Tokens/cost**: the session ledger `<cyclesDir>/S-NN.sessions.md` is
   the source — sum its cost cells, count its rows as paid contexts, and
   name every row still empty or `not measured` (for an empty one ask
-  for `claude --resume <id>` → `/cost` before writing the metric; the
-  retro session adds its own row too). Without a ledger: rough
+  for its `/cost` from the still-open terminal before writing the
+  metric; the retro session adds its own row too). Without a ledger: rough
   estimate from session length and tool usage;
   ask the user for the exact `/cost` figure and record theirs if given —
   never present an estimate as measured. For multi-session slices, sum
   per-session `/cost` figures — preferably the ones each session's
-  closing task recorded; past sessions are readable via
-  `claude --resume` → `/cost` — and count paid contexts, not planned
+  closing task recorded; a past session is readable only while its
+  terminal is open, a resumed one prints zero — and count paid contexts, not planned
   sessions (a session split by an owner pause is two contexts);
   transcript-derived estimates are a
   LOWER BOUND — subagent usage is billed separately (field data: ~11%
@@ -164,7 +178,16 @@ Split findings into two buckets:
   project ALREADY has (in either file) is recorded as a violation,
   not written a second time (field lesson: an owner's `/usage` showed
   CLAUDE.md at 15k tokens per request, about 30% of the day's usage,
-  and four retros applied nothing because of it).
+  and four retros applied nothing because of it). Count the violation
+  ACROSS retros like a flaky test: grep the cycles dir for it. A rule
+  an earlier retro already recorded as violated is not a prose
+  problem — a third wording will be skipped like the first two.
+  Propose what makes it mechanical: a hook or a gate check, a slot in
+  the task line or the handoff that the session executes, a task in
+  the current-state doc's "Next" (field lesson: "a fix chained before
+  `git commit`" stood as "a violation, not a new lesson" in five
+  retros of two repos, and "a session held its context waiting for
+  the owner" in six).
 - **Propose only** — anything normative or structural: PRD, ADRs,
   glossary, journal entries, DoD changes, new tools. NEVER edit these
   from the retro; record the proposal in the artifact and, where the
