@@ -42,6 +42,15 @@ learns from its own sessions.
 | PostToolUse Write\|Edit → prettier + eslint --fix | POC `post-edit-format.sh`  | project has prettier + eslint (TS-first assumption)                                                                        |
 | PreToolUse Bash `git commit` → `npm run verify`   | POC `pre-commit-verify.sh` | project defines a blocking `verify` npm script; plugin defines the _contract_, doctor scaffolds the stack-specific content |
 
+The commit gate parses the command with `scripts/commit-parse.js`:
+quoted strings and heredoc bodies are masked first, so a `git commit`
+phrase or a parenthesis inside them is text, not shell. A step before
+the commit other than `cd`, git's index/read commands, read-only
+filters or a bare assignment (`P=/abs/path;`, no `$(…)`) is refused
+before verify runs, and the refusal hands back the two calls to make
+instead. A rule the agent breaks retro after retro is fixed here,
+mechanically, not by a third wording (field lesson, 0.6.2).
+
 ### Templates (assets the doctor scaffolds from)
 
 PRD skeleton (coded FR/NFR/TC/BC requirements + changelog), MADR ADR

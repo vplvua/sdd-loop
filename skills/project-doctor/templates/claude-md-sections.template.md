@@ -35,8 +35,9 @@ order — from general (state) to specific (specs):
 before every `git commit` via the sdd-loop hook. The hook fires BEFORE
 the whole command executes — never chain a fix with the commit
 (`fix … && git commit` verifies the unfixed tree, and the hook
-refuses any command with a step before the commit other than `cd` and
-`git add/status/diff/log`); run fixes as a separate command first. Generated files bypass the format-on-edit hook
+refuses any command with a step before the commit other than `cd`,
+`git add/status/diff/log` and a bare `NAME=value`, and hands back the
+two calls to make); run fixes as a separate command first. Generated files bypass the format-on-edit hook
 — after a spec archive or any generator, run the project formatter as
 a separate command before committing. E2e is intentionally NOT part of
 verify — run targeted e2e specs per slice. Lint fails on warnings
