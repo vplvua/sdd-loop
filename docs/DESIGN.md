@@ -48,7 +48,9 @@ phrase or a parenthesis inside them is text, not shell. A step before
 the commit other than `cd`, git's index/read commands, read-only
 filters or a bare assignment (`P=/abs/path;`, no `$(…)`) is refused
 before verify runs, and the refusal hands back the two calls to make
-instead. A rule the agent breaks retro after retro is fixed here,
+instead. A red format check names its files: the gate prints the
+`prettier --write` call (re-adding only the files already staged).
+A rule the agent breaks retro after retro is fixed here,
 mechanically, not by a third wording (field lesson, 0.6.2).
 
 ### Templates (assets the doctor scaffolds from)

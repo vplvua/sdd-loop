@@ -59,6 +59,25 @@ echo "sdd-loop verify gate: git commit detected — running 'npm run verify'" >&
 if ! out=$(cd "$proj" && npm run verify 2>&1); then
   printf '%s\n' "$out" | tail -60 >&2
   echo "" >&2
+  # A format check that failed names its files: hand back the ready
+  # fix instead of a guess (field lesson: prettier blocks in three
+  # slices running — files written through Bash, a heredoc or sed,
+  # never pass the format-on-edit hook). Only files already staged are
+  # re-added; an unstaged file the check names is formatted, not added.
+  fmt=$(printf '%s\n' "$out" | sed -n 's/^\[warn\] //p' | grep -v -E '^Code style issues' | grep -v '[[:space:]]')
+  if [ -n "$fmt" ]; then
+    staged=$(cd "$proj" && git diff --cached --name-only 2>/dev/null)
+    add=$(printf '%s\n' "$fmt" | grep -Fx -f <(printf '%s\n' "$staged") 2>/dev/null | tr '\n' ' ')
+    files=$(printf '%s\n' "$fmt" | tr '\n' ' ')
+    echo "The format check named these files. Fix them as their own call, then commit alone:" >&2
+    if [ -n "$add" ]; then
+      printf -- '--- call 1 ---\nnpx prettier --write -- %s&& git add -- %s\n' "$files" "$add" >&2
+    else
+      printf -- '--- call 1 ---\nnpx prettier --write -- %s\n' "$files" >&2
+    fi
+    echo "--- call 2 --- the same 'git commit' again" >&2
+    echo "" >&2
+  fi
   echo "BLOCKED: 'npm run verify' failed — fix the issues above, then retry the commit. NOTHING in this command ran: the gate verifies the tree BEFORE the whole command, so every step chained before 'git commit' (fixes, formatters, edits, scripts — the work itself) was skipped too. Re-run those steps as separate commands, check them, then commit alone." >&2
   exit 2
 fi

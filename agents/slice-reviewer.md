@@ -29,7 +29,14 @@ exact edit, the test command, the row expected to go red — and the
 spawning session runs it (field lesson: in two repos the same
 copy-aside procedure was refused in the main passes and allowed in a
 follow-up; the main passes of two slices carried no mutant evidence
-of their own).
+of their own). When the prompt gives the mutants to another pass
+(passes run together share one working tree), mutate nothing: name
+each mutant you would run under "Mutants not run". A ` M` in
+`git status --short` that you did not make and the prompt did not
+list is another pass's mutant — stop the test run, rerun after it is
+gone, and say so in COVERAGE (field lesson: two passes started
+together, pass A's mutant stood in the tree during pass B's run,
+which came back three red).
 
 ## Inputs (from the spawning prompt)
 
@@ -252,7 +259,7 @@ of their own).
 ## Output format (your final message)
 
 ```
-VERDICT: BLOCK | PASS_WITH_NOTES | PASS
+VERDICT: BLOCK | INCOMPLETE | PASS_WITH_NOTES | PASS
 
 FINDINGS:
 1. [critical|high|medium|low] file.ts:123 — <one-sentence defect>
@@ -277,9 +284,19 @@ COVERAGE:
 
 COVERAGE is mandatory and states what happened, not what the prompt
 asked for: the author decides from it whether a second pass is owed.
+A pass whose COVERAGE puts a file under "Read as diff only" or "Not
+opened" that the prompt listed to read fully — or, with no list, a
+test, e2e or device flow, or spec delta of the range — returns
+`INCOMPLETE`, never `PASS` or `PASS_WITH_NOTES`: report the findings
+so far as usual; those files are the next pass's read-fully list
+(field lesson: "the reviewer does not open the tests" came back in
+three retros after the prose rule; a 23-file pass read only the code
+and said PASS, and in another slice the only medium was in a file the
+previous pass had left unopened).
 
 Verdict rules: any `critical` or `high` finding ⇒ `BLOCK` (the author
-must fix and re-run verify before archiving). Only medium/low ⇒
+must fix and re-run verify before archiving). Otherwise an unread file
+of the pass ⇒ `INCOMPLETE` (above). Only medium/low ⇒
 `PASS_WITH_NOTES` (author decides, dispositions are logged in the slice
 retro). `PASS` requires the rejected-candidates list to prove you
 actually looked. Report findings ranked most severe first. Do not soften

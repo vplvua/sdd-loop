@@ -458,7 +458,19 @@ not a name), its commit and the install command.
    files nobody opens (field lesson: four reviews in two repos left
    e2e specs, device flows and deltas unopened, a 20-file list among
    them; the slice that gave the tests their own pass had a spec
-   scenario without a test found there). The prompt also lists the
+   scenario without a test found there). The review task carries the
+   two passes by kind as its own slots whatever the size — pass A the
+   code against the spec, pass B the tests, flows, deltas and
+   documents — and a third slot "mutants: pass A" when the passes run
+   together (one working tree: the other pass names its mutants under
+   "Mutants not run" for the reviewing session), or runs them one
+   after the other. A pass that returns `INCOMPLETE` is followed by a
+   pass whose read-fully list is its "Not opened", until nothing of
+   the range is left unopened (field lesson: "the reviewer does not
+   open the tests" in three retros after the prose rule — a 23-file
+   change reviewed by a code-only pass; the slice's only medium in the
+   files pass B had left; two passes started together, one ran its
+   tests over the other's mutant). The prompt also lists the
    paths the reviewing session holds uncommitted (`git status
    --short` — its ledger, matrix, retro notes), so the reviewer does
    not report the author's own documents as a parallel session. The

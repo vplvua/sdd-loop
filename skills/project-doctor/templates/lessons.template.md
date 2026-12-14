@@ -215,5 +215,8 @@ The review range is frozen as `<first slice commit>^..<end SHA>`:
   files is two passes. A "read fully" list holds ~10 files; past that,
   the code goes in one pass and the tests, e2e flows and spec deltas
   in another (field lesson: four reviews left exactly those unopened).
+  The review task carries the two passes by kind as slots whatever the
+  size, plus "mutants: pass A" when they run together in one tree; an
+  `INCOMPLETE` pass is followed by a pass over its "Not opened" list.
   A mutant the reviewer names but could not run is run by the
   reviewing session, its result in the dispositions.
