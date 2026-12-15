@@ -208,6 +208,22 @@ report: `OK` / `GAP (what's missing)` / `N/A (why)`.
   proposed text and the file the template keeps it in. Merge only
   what the user accepts, never rewrite project wording, then set
   `templatesVersion` to the plugin version.
+- **Superseded rules: the manual `/cost`.** Since v0.7.0 the ledger's
+  cost is filled by a script (layer 7), so a project rule about the
+  manual `/cost` is drift to REPLACE with the template's new rule,
+  never a rule "present in another wording" and never kept beside the
+  new one — a session that reads both follows the old one. Run
+  `git grep -n '/cost'` and look in CLAUDE.md, the lessons file, the
+  cycles README, the plan's DoD, the project's own skills, and what is
+  still in flight (the current-state doc, open task lists, ready
+  lines). Superseded: asking the owner for the figure, "type `/cost`
+  in this terminal now", the `; /cost <id>: …` slot, the rules about
+  `claude --resume` and about matching a pasted block to its row, "cost
+  cell left empty, id in the handoff" in a close task. Show old → new
+  per place and replace what the user accepts. Not superseded: the
+  ledger and its row at session start, "a finished session does not
+  wait for the owner", and history — closed ledgers, retros, journal
+  entries, cells marked `(/cost)`.
 
 ### 5. Verification layer
 
@@ -256,6 +272,44 @@ report: `OK` / `GAP (what's missing)` / `N/A (why)`.
   session-ledger templates (`templates/cycles-README.template.md`);
   CLAUDE.md carries the session-ledger rules; the lessons file exists
   for the retro to append to.
+- **Session-costs script.** The project's CLAUDE.md names the command
+  that fills the ledger's cost cells, and the command resolves. Missing
+  → copy `templates/session-costs.py` to the project's `scripts/`
+  (a copy, because the commands a session runs do not know the
+  plugin's path) and put `python3 scripts/session-costs.py` in place
+  of `{{SESSION_COSTS_COMMAND}}`. It finds the ledgers through
+  `paths.cyclesDir`. A project that already has the script, or whose
+  CLAUDE.md names another repository's copy, is OK: never overwrite
+  it; if it differs from the template, report how in one line. A
+  satellite gets no copy: its command is
+  `python3 <primaryRoot>/scripts/session-costs.py`. Needs `python3`.
+- **Cost files from the status line.** The script reads
+  `~/.claude/session-costs/<session id>.json`, which only a status line
+  can write: Claude Code hands it the cost after every answer, and a
+  plugin cannot ship a `statusLine`. Check
+  `ls ~/.claude/session-costs/$CLAUDE_CODE_SESSION_ID.json`: there →
+  OK. Absent in a cloud session or `claude -p` → N/A. Absent in a
+  terminal session → GAP; propose, showing the exact change to the
+  user's GLOBAL settings, and write only after a yes to that change:
+  1. Copy `templates/statusline-session-costs.sh` to `~/.claude/`
+     (needs `jq`). If it is already there, do not overwrite it.
+  2. Read the `statusLine` in force: project settings
+     (`.claude/settings.local.json`, then `.claude/settings.json`) win
+     over `~/.claude/settings.json`. Wrap the command where it is
+     set — its text becomes the ONE quoted argument:
+     `bash ~/.claude/statusline-session-costs.sh '<existing command>'`
+     — and keep the other fields (`padding`, `refreshInterval`). In
+     the shared project file this reaches teammates who lack the
+     script: ask the user where to set it instead. No status line →
+     the same command without an argument, in `~/.claude/settings.json`.
+     A command with single quotes of its own goes into a script file
+     first, and that file is wrapped.
+  3. Before writing, feed the old and the new command the same sample
+     JSON with no `session_id` (so no cost file is written): the
+     output must be the same.
+  4. After the next answer the file of this session exists; only then
+     the row is OK. Refused → the row stays a GAP, and ledger cells
+     get `not measured: no cost file`.
 - The retro (`/sdd-loop:slice-retro`) is wired as the final DoD step in
   the capability plan and CLAUDE.md.
 

@@ -56,21 +56,11 @@ equivalent), a task for the owner, or the session's handoff.
   fresh session, never inside one that began as a question or is
   closing another change.
 - Every session block ends with a close task — tick the boxes, write
-  the handoff, leave the session's ledger cost cell EMPTY and name the
-  session id in the handoff — the LAST block included, so the slice
-  total is a sum, not an after-the-fact reconstruction. The task line
-  itself says "cost cell left empty, id in the handoff", never
-  "Close: `/cost`": a session follows its task line over CLAUDE.md
-  (field lesson: with "Close: `/cost`" in every block, seven sessions
-  of eight waited 13–29 min each for the paste). The handoff's `/cost`
-  line is copy-ready and names when and where: "type `/cost` in this
-  terminal now, before closing it, and paste the block with the id
-  <id> into the first message of the NEXT session, not here" — never
-  "`claude --resume <id>` → `/cost`", which prints zero; a line that
-  stops at `/cost` gets the block pasted into the finished session
-  (field lesson: two closed sessions in one week
-  were woken 5½ h later for one cell; both handoffs named the command,
-  neither the destination).
+  the handoff — the LAST block included. The task line names no cost:
+  the ledger is filled by the session-costs script (CLAUDE.md, session
+  ledger), and a session follows its task line over CLAUDE.md (field
+  lesson: with a cost step in every close task, seven sessions of
+  eight waited 13–29 min each for the owner's paste).
 - The handoff's "Next" names the COMMAND that opens the next session
   (`/opsx:apply <change>`, `/opsx:propose`, a trunk session with its
   sync script), not only the task group; a task whose record says
@@ -135,8 +125,8 @@ equivalent), a task for the owner, or the session's handoff.
   session).
 - The handoff's ready first line for the next session has a slot for
   every way the owner comes back — the answer, an obstacle ("cannot
-  finish: <what the system said>"), a question ("question — <what is
-  unclear>"), and `; /cost <id>: <paste the block>` — each answer slot
+  finish: <what the system said>") and a question ("question — <what is
+  unclear>") — each answer slot
   maps to a numbered step and asks for the fact the agent decides by,
   never a command's output. The first fill of a third-party form the
   agent has never seen (a store listing, a privacy questionnaire) is a
@@ -171,7 +161,7 @@ equivalent), a task for the owner, or the session's handoff.
   BEFORE the preparing session closes (field lesson: "run an aggregate
   query" came back as "what is that, what do I do?"; "where is the
   build?" came back three slices running — once the build was made
-  after the session's `/cost`, once the named APK had never been
+  after the session had closed, once the named APK had never been
   built, once the path was relative inside the install command).
 - Changes the gate checks as a pair (a snapshot field and its DB
   column + migration, a source and its generated artifact) are ONE

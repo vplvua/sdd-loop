@@ -8,17 +8,16 @@ Two files per slice:
 
 - `S-NN.sessions.md` — the session ledger: created by the slice's
   proposal session, one row appended by every session that works on
-  the slice, cost filled by the NEXT session from the `/cost` block the owner
-  took in the closing session's terminal (after `claude --resume` it
-  prints zero). Template:
+  the slice with an empty cost cell; `{{SESSION_COSTS_COMMAND}}` fills
+  the cost of every session from the status line's files. Template:
 
 ```markdown
 # S-NN — sessions
 
 <!-- prettier-ignore -->
-| Session id | Repo | Change · tasks | Model | Started | /cost |
+| Session id | Repo | Change · tasks | Model | Started | Cost |
 | --- | --- | --- | --- | --- | --- |
-| <full id> | <repo> | <change> · <task group> | <model> | MM-DD HH:MM | $0.00 or not measured: <reason> |
+| <full id> | <repo> | <change> · <task group> | <model> | MM-DD HH:MM | |
 ```
 
 - `S-NN.md` — the retro, written by `/sdd-loop:slice-retro` at the end
@@ -30,7 +29,7 @@ Two files per slice:
 ## Metrics
 
 - Time: <calendar> / <net human, estimate>
-- Tokens/cost: <exact /cost figure if given; otherwise estimate, marked>
+- Tokens/cost: <sum of the ledger cells after `session-costs.py --self`; every `not measured` row by name, its estimate marked>
 - Iterations: <verify-gate blocks, re-work loops, flaky tests × contexts seen>
 - Defects leaked from earlier slices: <n>
 - Spec adherence: <deviations, unescalated decisions>

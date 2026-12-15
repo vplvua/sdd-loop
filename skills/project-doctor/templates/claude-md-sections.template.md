@@ -150,14 +150,11 @@ runs, owner, review, closing, all in one context); a 12 h session with
   "review + closing" as separate sessions.
 - A question to the owner that may wait (overnight, an action on their
   side) ends the session: hand off instead of holding a large context.
-- A session whose work is done does NOT stay open for its `/cost` or
-  for an owner verdict: it closes with the ledger cell empty and names
-  its id in the handoff; the owner types `/cost` in that terminal
-  before closing it — a local command, it wakes nothing — and pastes
-  the block into the NEXT session (field lesson: a session idled
-  2 h 19 min for one pasted line, outlived the cache TTL and became
-  the slice's most expensive one; another re-cached 147k tokens
-  waiting for a verdict).
+- A session whose work is done does NOT stay open for an owner verdict:
+  it closes with a handoff, and the verdict opens the next session
+  (field lesson: a session idled 2 h 19 min for one pasted line,
+  outlived the cache TTL and became the slice's most expensive one;
+  another re-cached 147k tokens waiting for a verdict).
 - The reviewer is spawned from a context that did NOT develop the
   slice — a fresh closing session qualifies; don't open an extra
   context just to spawn it.
@@ -186,28 +183,18 @@ unrelated sessions cannot blur the retro's metrics:
   model — stayed unmeasured until a back-dated row).
 - Row: `| <full session id> | <repo> | <change · task group> | <model> |
   <started, local MM-DD HH:MM> | <cost> |`, compact, under
-  `<!-- prettier-ignore -->`. Cost is empty while the session is open,
-  then the measured `/cost` total, or `not measured: <reason>`. The
-  cost is written by REPLACING the empty last cell, never by appending
-  one; after writing, `grep -c '||' S-NN.sessions.md` prints 0 (field
-  lesson: two rows in one slice gained a seventh cell, the table
-  rendered shifted and the sum script read the wrong column). A model
-  switch mid-session is recorded in the model cell (`A → B`).
-- At session start, read the ledger with the handoff: a CLOSED session
-  whose cost is still empty → ask the owner for its
-  `/cost`, naming the id (a session still
-  running in parallel is not a gap — ask if unsure): typed in that
-  session's terminal if it is still open; `claude --resume <id>` →
-  `/cost` prints zero and is not a measurement — a session whose
-  terminal is gone gets `not measured: terminal closed before /cost`.
-  The owner pastes
-  the block into the session that ASKED, together with that id — not
-  into the finished session, where the paste wakes its context
-  to write one cell. A `/cost` block carries no session id: it goes
-  into the row whose id came with it, never by order or by "the third
-  session" (the ledger also counts proposal and owner-probe rows);
-  two blocks or no id → ask. Check before writing: the block's model
-  is the row's model, its wall duration fits the row's start (field
-  lesson: a closed session was woken 75 min later by its own pasted
-  `/cost`; in another, two blocks arrived in one context and the
-  figure was matched to its row by the owner's ordinal).
+  `<!-- prettier-ignore -->`. The cost cell is written EMPTY (`| |`). A
+  model switch mid-session is recorded in the model cell (`A → B`).
+- The cost is never asked of the owner and never typed by hand. The
+  status line keeps `~/.claude/session-costs/<session id>.json` up to
+  date after every answer, and `{{SESSION_COSTS_COMMAND}}` copies it
+  into every ledger row by id. Run it right after appending the
+  session's row, and with `--self` in the retro before the cells are
+  summed; what it changed goes into the same commit (a satellite: into
+  the primary's next commit). It raises a figure written while a
+  session was still running, so an open session needs no special case
+  (field lesson: two figures copied by hand from open sessions stayed
+  short, $7.86 of $8.16 and $16.79 of $16.89). `no cost file: <id>` →
+  that cell gets `not measured: no cost file` (a run without the
+  status line: a cloud session, `claude -p`); a file that appears
+  later still fills it.

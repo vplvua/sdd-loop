@@ -63,31 +63,19 @@ Skip this section when the retro runs inside the slice session.
     maker ≠ checker fact); the reviewer's model is `message.model` of
     the subagent's transcript, never the agent definition's pin or
     the author's assumption — correct the record if they differ;
-  - pasted `/cost` / `/usage` (a user turn starting `Session\n\nTotal
-    cost:`): the measured figure and the share past 150k;
+  - pasted `/cost` / `/usage` blocks of older sessions (a user turn
+    starting `Session\n\nTotal cost:`): the measured figure and the
+    share past 150k;
   - idle gaps: > 30 min between the agent's turn and the next user
-    entry — they explain wall-vs-API time and the cache misses `/cost`
-    reports.
-- **Cost**: a session with no pasted `/cost` is priced from the
-  transcript only as a floor, and not at all for models without known
-  rates — ask the user for its `/cost`, naming the exact session id:
-  typed in that session's own terminal if it is still open (a local
-  command, it wakes nothing), and the block pasted HERE together with
-  that id. A session whose terminal is gone stays `not measured`,
-  with the transcript floor. A `/cost` block carries no session id: write it into the
-  row whose id came with it, never by order or by an ordinal ("the
-  third session" — the ledger also counts proposal and owner-probe
-  rows); two blocks or no id → ask. Check the block's model and wall
-  duration against the row before writing. A block from a resumed
-  session whose total reads zero (`0.0000` dollars) is not a
-  measurement: the cell gets
-  `not measured: /cost after resume printed 0` and the transcript
-  floor, marked as an estimate (field lesson: every `/cost` typed
-  after `claude --resume` — four of four in a month — printed zero;
-  the blocks taken in the still-open terminal were whole). Never write a dollar
-  sign followed by a digit in a skill body: the harness reads it as an
-  argument placeholder (field lesson: this very line reached a retro
-  session as "reads `<slice id>.0000`").
+    entry — they explain wall-vs-API time and the cache misses.
+- **Cost**: comes from the ledger (see "Metrics"), never from the
+  owner. A transcript prices a session only as a FLOOR, marked as an
+  estimate, and not at all for models without known rates — use it
+  for a row that stays `not measured: no cost file` (a cloud session,
+  `claude -p`). Never write a dollar sign followed by a digit in a
+  skill body: the harness reads it as an argument placeholder (field
+  lesson: a line about a zero total reached a retro session as
+  "reads `<slice id>.0000`").
 - **Privacy**: the retro artifact quotes owner turns sparingly (the
   words that carry the lesson) and never pastes raw transcript content.
 
@@ -135,17 +123,23 @@ Record in the artifact, marking estimates as estimates:
 - **Time**: calendar session time; approximate net human time (reviews,
   answers, corrections).
 - **Tokens/cost**: the session ledger `<cyclesDir>/S-NN.sessions.md` is
-  the source — sum its cost cells, count its rows as paid contexts, and
-  name every row still empty or `not measured` (for an empty one ask
-  for its `/cost` from the still-open terminal before writing the
-  metric; the retro session adds its own row too). Without a ledger: rough
-  estimate from session length and tool usage;
-  ask the user for the exact `/cost` figure and record theirs if given —
-  never present an estimate as measured. For multi-session slices, sum
-  per-session `/cost` figures — preferably the ones each session's
-  closing task recorded; a past session is readable only while its
-  terminal is open, a resumed one prints zero — and count paid contexts, not planned
-  sessions (a session split by an owner pause is two contexts);
+  the source. The retro session adds its own row, then runs the
+  project's `session-costs.py --self` (the command CLAUDE.md names; a
+  project without it yet: `python3
+  ../project-doctor/templates/session-costs.py --self <cyclesDir>`,
+  relative to this skill, and "run `/sdd-loop:project-doctor`" joins
+  the proposals). It fills the empty cells and raises the ones written
+  while a session was still running; a cell marked `(/cost)` is an
+  older measurement and stays. `no cost file: <id>` → write
+  `not measured: no cost file`; "more than one row" → split the printed
+  total between that session's rows (cells that already add up to it are
+  done). Then sum the cells, count the rows
+  as paid contexts — not planned sessions (a session split by an owner
+  pause is two contexts) — and name every row `not measured`. Never ask
+  the owner for a figure and never retype one from the file (field
+  lesson: two hand-copied figures of open sessions stayed short, 7.86
+  of 8.16 USD and 16.79 of 16.89). Without a ledger: a rough estimate
+  from the transcripts — never present an estimate as measured;
   transcript-derived estimates are a
   LOWER BOUND — subagent usage is billed separately (field data: ~11%
   undercount) — and must be marked as such. Also record the cost-vs-

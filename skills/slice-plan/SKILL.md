@@ -73,32 +73,16 @@ and CLAUDE.md keeps only what acts in every session.
 
 Throughout the slice: every session that works on it has a row in the
 session ledger `<cyclesDir>/S-NN.sessions.md` (created by the PROPOSAL
-session, which writes the first row; appended at session start; cost
-filled from the owner's `/cost`, typed in the session's own terminal
-right after its last answer and pasted into the NEXT session — the
-finished context never waits for it and is never woken by it;
-see the CLAUDE.md session-ledger rules). The close task in `tasks.md`
-SAYS so in its own words — "ledger cost cell left empty, session id
-in the handoff" — never "Close: `/cost`, tick …", and the handoff's
-`/cost` line is copy-ready and says WHEN and WHERE: "type `/cost` in
-this terminal now, before closing it (a local command — it costs
-nothing), and paste the block with the id <id> into the first message
-of the NEXT session, not here" — a line that stops at `/cost` gets
-the block pasted into the finished session (field lesson: two slices
-in one week each woke a closed session 5½ h later for one ledger
-cell; both handoffs named the command and not the destination). The
-line never sends the owner to `claude --resume <id>` → `/cost`: a
-resumed process prints zero (field lesson: four of four resumes in a
-month; a handoff following the old rule asked for three more), and the ready first line of the next
-session ends with the slot `; /cost <id>: <paste the block>` — the
-cost then arrives with its id and the report, not as a separate
-reminder (field lesson: three retros in two repos left cells empty or
-got a block without its id): a session executes
-its task line over the CLAUDE.md rule (field lesson: with "Close:
-`/cost`" in every block, seven sessions of eight held their context
-13–29 min for the owner's paste, ≈ 2 h 20 min in all, despite the
-rule); the retro
-needs every row's cost measured or marked `not measured: <reason>`.
+session, which writes the first row; appended at session start with an
+empty cost cell). The session then runs the project's
+`session-costs.py`, which fills the cost of every session from the
+status line's files — nobody asks the owner for a cost, and the
+finished context never waits for one; see the CLAUDE.md session-ledger
+rules. The close task in `tasks.md` names no cost, and neither the
+handoff nor the ready first line of the next session asks for one: a
+session executes its task line over the CLAUDE.md rule (field lesson:
+with a cost step in every close task, seven sessions of eight held
+their context 13–29 min for the owner's paste, ≈ 2 h 20 min in all).
 The handoff's "Next" names the COMMAND the owner opens the next
 session with (`/opsx:apply <change>`, `/opsx:propose`, a trunk session
 with its sync script) — not only the task group — and a task whose

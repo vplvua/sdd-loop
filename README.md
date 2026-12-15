@@ -44,9 +44,17 @@ into `.claude/`, a plugin serves its components from the plugin cache
   `.claude/settings.json` (no entries there is normal).
 
 The only files ever written into your repo are the ones the doctor
-scaffolds (docs, configs, `.sdd/config.json`). This is deliberate:
-plugin updates propagate by version bump without touching your repo,
-and there is nothing to drift.
+scaffolds (docs, configs, `.sdd/config.json`, and
+`scripts/session-costs.py`, which fills the cost cells of the session
+ledgers). This is deliberate: plugin updates propagate by version bump
+without touching your repo; what the doctor scaffolded changes only
+when you accept its proposal.
+
+Outside the repo the doctor proposes one thing, and only with your
+consent: a wrapper around your status line
+(`~/.claude/statusline-session-costs.sh`) that keeps each session's
+cost in `~/.claude/session-costs/`. Your own status line stays as it
+is; without the wrapper ledger costs read `not measured`.
 
 ## Multi-repo projects
 
@@ -76,7 +84,8 @@ what to think through and scaffold before the doctor takes over.
 
 ## Requirements
 
-- Node.js ≥ 20, `jq` (used by hooks)
+- Node.js ≥ 20, `jq` (used by hooks and the status line wrapper)
+- Python 3 (session costs, retro transcript signals; stdlib only)
 - TypeScript project (prettier/eslint assumed; hooks skip silently when absent)
 - Recommended: [OpenSpec](https://github.com/Fission-AI/OpenSpec) as the
   spec working layer — the doctor checks for it but does not vendor it

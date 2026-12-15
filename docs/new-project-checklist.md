@@ -53,6 +53,9 @@ head produce a weak PRD. Write them down first:
       automation for e2e debugging).
 - [ ] OpenSpec (or equivalent spec working layer): `npx openspec init` —
       the doctor checks for it but does not install it.
+- [ ] `jq` and `python3` on the PATH. Session costs come from your
+      status line: the doctor proposes wrapping it (a change to
+      `~/.claude/settings.json`, made only if you agree).
 
 ## D. Launch sequence
 

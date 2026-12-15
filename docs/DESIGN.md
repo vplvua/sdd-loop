@@ -62,7 +62,8 @@ template + registry README, capability-plan skeleton (slice entry format
   assumptions/open-questions journal (Р-/П-/В-), `docs/cycles/` retro
   template, CLAUDE.md section blocks (handoff protocol, quality gates,
   slice workflow), the lessons file (rules read at one moment of a
-  slice), `verify` script wiring for package.json.
+  slice), `verify` script wiring for package.json, the session-costs
+  script and the status line wrapper that feeds it.
 
 ## /project-doctor
 
@@ -87,7 +88,8 @@ Checklist (full set):
 6. **Maker ≠ checker** — `slice-reviewer` agent available (from plugin),
    CLAUDE.md documents the freeze-range rule and DoD review step.
 7. **Improvement loop** — `docs/cycles/` with template; retro wired as
-   the final DoD step.
+   the final DoD step; ledger costs filled by a script from the status
+   line's files.
 8. **SDD working layer** — OpenSpec installed and initialized
    (`openspec/config.yaml`); doctor checks/points to `npx openspec init`,
    does NOT vendor OpenSpec skills.
@@ -187,6 +189,49 @@ Mechanics: `slice-retro` writes each apply-now lesson to its address;
 project scaffolded earlier proposes a one-time SPLIT — a verbatim
 move the user accepts rule by rule, committed alone. Template drift
 counts a rule as present in whichever file it lives.
+
+### Session costs: from the status line, not from the owner (v0.7.0)
+
+Until v0.7.0 the owner typed `/cost` in a finished session's terminal
+and pasted the block, with its id, into the next session. Each failure
+added a rule (where to paste, which row, never after a resume), and
+cells still stayed empty.
+
+Decision: two scripts, no person in between.
+
+- **`statusline-session-costs.sh`** — Claude Code gives the status
+  line the cost after every answer; a wrapper writes it to
+  `~/.claude/session-costs/<id>.json` and runs the user's own status
+  line unchanged. Each counter is compared with its own last reading
+  and, when it dropped (a resume), that reading joins the base. Field:
+  the cost restarts on resume; the docs say the wall clock goes on —
+  hence each counter on its own.
+- **`session-costs.py`** — copies the figures into ledger cells by id,
+  and raises a figure that is lower than the file's.
+
+Why a script and not "read the file and write the cell": two figures
+an agent copied from open sessions stayed short for good; a script run
+by every later session raises them.
+
+Why a copy in the project: `${CLAUDE_PLUGIN_ROOT}` resolves in hooks
+and plugin content, not in the commands a session runs, so CLAUDE.md
+cannot name the plugin's path, and the cache path changes with every
+version. A satellite calls the primary's copy — the ledgers are there.
+The price: a fix to the script reaches a project only through the
+doctor, which reports a difference and never overwrites.
+
+Why the doctor installs the wrapper: the docs' list of plugin
+components and manifest fields has no `statusLine` (checked
+2026-12-15); it is a settings key, so it needs the user's consent.
+
+Rejected: a SessionStart hook that runs the script — it fires in
+unrelated and parallel sessions too and would edit ledgers in someone
+else's working tree.
+
+Known limits: a resume is seen only as a drop, so a session resumed
+after a small total whose first new reading is already higher loses
+that small total; a cloud session and `claude -p` leave no file —
+`not measured: no cost file`, with the transcript estimate as a floor.
 
 ## Resolved questions
 
