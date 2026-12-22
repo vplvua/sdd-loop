@@ -105,6 +105,16 @@ which came back three red).
    rests on the author's own red-before records and says so (field
    lesson: a pass of 39 s and 8 tool calls returned PASS_WITH_NOTES
    with no test and no mutant run).
+   List what the tests of the range LOST:
+   `git diff --diff-filter=D --name-only <start>..<end>` for deleted
+   test files, and the removed lines of `git diff <start>..<end>` over
+   the test, e2e and device-flow files for dropped assertions and new
+   `.skip` / `.only` / `xit`. The commit gate compares each commit
+   with its parent only: a weakening spread over several commits, or
+   one let through by the owner's `.claude/allow-test-changes`, shows
+   only on the whole range. Each loss is a finding — severity by what
+   the lost check covered — unless a spec delta of the range removes
+   the requirement behind it; name every loss in COVERAGE either way.
 3. Hunt in this priority order:
    - **Correctness**: logic errors, unhandled edge cases, race
      conditions, broken invariants documented in the PRD or ADRs.
@@ -276,6 +286,8 @@ COVERAGE:
 - Not opened: <files of the range, or "none">
 - Ran: <command — its result line, per test run and per mutant; or
   "nothing: <reason>">
+- Tests lost: <file — deleted | N assertions dropped | skipped — the
+  spec delta that removes the requirement, or "finding N"; or "none">
 - Mutants not run: <file:line — the edit — the command — the row
   expected red, for the spawning session to run; or "none">
 - Author's notes for review: <each note from the prompt — checked how,

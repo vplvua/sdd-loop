@@ -41,6 +41,8 @@ learns from its own sessions.
 | ------------------------------------------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | PostToolUse Write\|Edit → prettier + eslint --fix | POC `post-edit-format.sh`  | project has prettier + eslint (TS-first assumption)                                                                        |
 | PreToolUse Bash `git commit` → `npm run verify`   | POC `pre-commit-verify.sh` | project defines a blocking `verify` npm script; plugin defines the _contract_, doctor scaffolds the stack-specific content |
+| the same gate, before verify → test guard         | `test-guard.sh` (0.8.0)    | git repo with a HEAD; test files found by name (`*.test.*`, `*.spec.*`, `__tests__/`, `tests/`, `e2e/`, `.maestro/`)       |
+| PreToolUse Write\|Edit, Bash → owner's file       | `owner-file-guard.sh`      | `.claude/allow-test-changes` is written by the owner only                                                                  |
 
 The commit gate parses the command with `scripts/commit-parse.js`:
 quoted strings and heredoc bodies are masked first, so a `git commit`
@@ -52,6 +54,38 @@ instead. A red format check names its files: the gate prints the
 `prettier --write` call (re-adding only the files already staged).
 A rule the agent breaks retro after retro is fixed here,
 mechanically, not by a third wording (field lesson, 0.6.2).
+
+**Test guard.** A tree whose red test was deleted, skipped or stripped
+of assertions is green for the wrong reason, and verify cannot tell.
+Before verify the gate compares the tree with HEAD and refuses a
+deleted test file (one that held assertions), fewer assertions in a
+changed test file (comment lines not counted), and more `.skip` /
+`.only` / `xit`. Decisions:
+
+- **Against HEAD, at the commit — not against `main`, at Stop.**
+  Delivery is trunk-based: the merge-base with `main` is HEAD, so a
+  Stop hook that diffs against `main` sees uncommitted changes only,
+  and a weakening disappears from every later diff once committed. The
+  commit is the moment it becomes permanent. A Stop hook also fires at
+  the end of every turn, including a turn that only asks a question.
+- **The tree, not the index.** Verify runs the tree's tests; a
+  weakened test left unstaged still decides whether the gate is green.
+- **The exception is a list of paths, and the owner's.**
+  `.claude/allow-test-changes` names the files (or `dir/`) a commit
+  may weaken — a requirement removed, a `test.each` refactor. A bare
+  flag file would switch the whole guard off and stay forgotten; the
+  gate names every loss an exception let through, on each commit.
+  `owner-file-guard.sh` refuses an agent's Write/Edit to the file and
+  a Bash command that names it (a commit message may). It closes the
+  direct path only — a script written elsewhere still reaches the file.
+- **What it cannot see** is left to the reviewer: an assertion made
+  vacuous with the count kept (`toBe(5)` → `toBeDefined()`, an
+  expected value bent to the bug) is the mutants' job, and a weakening
+  spread over the commits of a slice is the reviewer's "Tests lost"
+  list over the whole range.
+- **Preventive, not a field lesson.** No retro reported a weakened
+  test before 0.8.0; the count heuristic may prove noisy on refactors
+  — the retros will say.
 
 ### Templates (assets the doctor scaffolds from)
 

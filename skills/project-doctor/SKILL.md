@@ -248,7 +248,10 @@ report: `OK` / `GAP (what's missing)` / `N/A (why)`.
   check once; if such a file fails it, add it to the formatter's ignore
   file (field: the mobile app's gate went red mid-slice this way).
 - Hooks: this plugin ships format-on-edit and verify-on-commit hooks —
-  active automatically wherever the plugin is enabled. Check only that
+  active automatically wherever the plugin is enabled. The commit gate
+  includes the test guard (tests weaker than at HEAD are refused);
+  `.claude/allow-test-changes` is the owner's exception list — never
+  scaffold it, and report one that exists with the paths it lists. Check only that
   the project does not have conflicting duplicate hooks in
   `.claude/settings.json`. Resolution guidance: while the plugin is
   dev-loaded (`--plugin-dir`), keep the project-local hooks (the repo

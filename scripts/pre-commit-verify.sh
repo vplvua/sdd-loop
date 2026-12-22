@@ -4,6 +4,9 @@
 # On failure the commit is blocked (exit 2) and the tail of the output
 # is fed back to the agent.
 #
+# Before verify the test guard (test-guard.sh) refuses a tree whose
+# tests are weaker than at HEAD.
+#
 # Contract: the project defines a `verify` script in package.json
 # (scaffolded by /sdd-loop:project-doctor). Projects without one are
 # NOT gated — a warning is emitted instead of a hard block, so the
@@ -55,6 +58,16 @@ if [ "$status" = "chain" ]; then
   exit 2
 fi
 
+# Test guard, before verify: a tree whose red test was deleted, skipped
+# or stripped of assertions is green for the wrong reason, and verify
+# cannot tell. Compared with HEAD — on the trunk a weakening is
+# invisible to any later diff once committed.
+guard_note=""
+if ! guard_note=$(bash "$here/test-guard.sh" "$proj"); then
+  echo "BLOCKED: 'npm run verify' was not run and NOTHING in this command ran." >&2
+  exit 2
+fi
+
 echo "sdd-loop verify gate: git commit detected — running 'npm run verify'" >&2
 if ! out=$(cd "$proj" && npm run verify 2>&1); then
   printf '%s\n' "$out" | tail -60 >&2
@@ -80,6 +93,14 @@ if ! out=$(cd "$proj" && npm run verify 2>&1); then
   fi
   echo "BLOCKED: 'npm run verify' failed — fix the issues above, then retry the commit. NOTHING in this command ran: the gate verifies the tree BEFORE the whole command, so every step chained before 'git commit' (fixes, formatters, edits, scripts — the work itself) was skipped too. Re-run those steps as separate commands, check them, then commit alone." >&2
   exit 2
+fi
+
+# An owner's exception that let a weaker test through is said aloud on
+# every commit it acts on — a forgotten exception file is a guard
+# switched off.
+if [ -n "$guard_note" ]; then
+  printf '%s\n' "$guard_note" >&2
+  jq -n --arg m "$guard_note" '{systemMessage: $m}'
 fi
 
 exit 0

@@ -69,6 +69,9 @@ function mask(s) {
 }
 
 const masked = mask(cmd);
+// SDD_MASK=1: print the masked command and stop (owner-file-guard.sh
+// asks whether a file name stands in command text or only inside quotes).
+if (process.env.SDD_MASK) { process.stdout.write(masked); process.exit(0); }
 const re = /(^|[;&|(\n])[ \t]*git[ \t]+(-\S+[ \t]+(\S+[ \t]+)?)*commit([ \t]|$)/m;
 const m = re.exec(masked);
 if (!m) { console.log(JSON.stringify({ status: "none" })); process.exit(0); }

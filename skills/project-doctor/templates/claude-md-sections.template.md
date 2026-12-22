@@ -53,6 +53,11 @@ client codegen, lockfiles) are regenerated in the SAME commit as the
 source change — never planned as a separate "update the snapshot"
 task: the gate rejects the tree where the snapshot lags, so that task
 physically cannot become a second commit (blocked twice in the field).
+The gate also refuses a tree whose tests are weaker than at HEAD (a
+deleted test file, fewer assertions, a new `.skip`/`.only`): restore
+the checks or fix the code, never the test. A test that really has to
+go is the owner's decision — only the owner lists its path in
+`.claude/allow-test-changes`; an agent never creates or edits that file.
 A test that reads a shape owned by other code (CLI output, a fixture,
 an API response) asserts the field EXISTS before asserting its value —
 otherwise a shape change elsewhere turns every assertion vacuous and

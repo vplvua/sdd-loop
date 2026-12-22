@@ -23,7 +23,7 @@ PRD (coded requirements) → capability plan (vertical slices + DoD)
 | `/sdd-loop:slice-plan`          | Slices the PRD into vertical capability slices; generates or audits the capability plan and the shared DoD.                                                       |
 | `/sdd-loop:slice-retro`         | Post-slice retrospective: metrics, friction from 4 signal sources, ≤3 small process fixes applied.                                                                |
 | `sdd-loop:slice-reviewer` agent | Adversarial review of a finished slice on a frozen SHA range, different model than the author session.                                                            |
-| Hooks                           | Format-on-edit (prettier + eslint --fix) and verify-on-commit (`npm run verify` gates every `git commit`; a command that chains a fix before the commit is refused). Both degrade gracefully in projects without the tools. |
+| Hooks                           | Format-on-edit (prettier + eslint --fix) and verify-on-commit (`npm run verify` gates every `git commit`; a command that chains a fix before the commit is refused, and so is a tree whose tests are weaker than at HEAD — a deleted test file, fewer assertions, a new `.skip`/`.only` — unless the owner listed the file in `.claude/allow-test-changes`). Both degrade gracefully in projects without the tools. |
 
 Project-side state lives in `.sdd/config.json` (docs language, paths,
 verify command) — written by the doctor's first-run interview.

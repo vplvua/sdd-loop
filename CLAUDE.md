@@ -45,7 +45,10 @@ repo is both the plugin and its own marketplace
 - `agents/slice-reviewer.md` — adversarial slice reviewer
   (maker ≠ checker: clean context, pinned different model).
 - `hooks/hooks.json` + `scripts/` — format-on-edit and
-  verify-on-commit (anchored `git commit` match, graceful degradation).
+  verify-on-commit (anchored `git commit` match, graceful degradation);
+  the commit gate runs the test guard first (tests weaker than at HEAD
+  are refused; `.claude/allow-test-changes` is the owner's exception
+  list, guarded from the agent).
 - `.claude-plugin/plugin.json`, `marketplace.json` — manifest +
   marketplace; `docs/DESIGN.md` — architecture and design decisions;
   `docs/new-project-checklist.md` — what a human prepares before the
