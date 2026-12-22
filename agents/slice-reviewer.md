@@ -282,7 +282,8 @@ REJECTED CANDIDATES (min 5 total examined):
 
 COVERAGE:
 - Read fully: <files>
-- Read as diff only: <files, or "none">
+- Read as diff only or in part: <files — which lines, or "only by
+  running it"; or "none">
 - Not opened: <files of the range, or "none">
 - Ran: <command — its result line, per test run and per mutant; or
   "nothing: <reason>">
@@ -296,15 +297,21 @@ COVERAGE:
 
 COVERAGE is mandatory and states what happened, not what the prompt
 asked for: the author decides from it whether a second pass is owed.
-A pass whose COVERAGE puts a file under "Read as diff only" or "Not
-opened" that the prompt listed to read fully — or, with no list, a
-test, e2e or device flow, or spec delta of the range — returns
-`INCOMPLETE`, never `PASS` or `PASS_WITH_NOTES`: report the findings
-so far as usual; those files are the next pass's read-fully list
-(field lesson: "the reviewer does not open the tests" came back in
-three retros after the prose rule; a 23-file pass read only the code
-and said PASS, and in another slice the only medium was in a file the
-previous pass had left unopened).
+A pass whose COVERAGE puts a file under "Read as diff only or in
+part" or "Not opened" that the prompt listed to read fully — or, with
+no list, a test, e2e or device flow, or spec delta of the range —
+returns `INCOMPLETE`, never `PASS` or `PASS_WITH_NOTES`: report the
+findings so far as usual; those files are the next pass's read-fully
+list (field lesson: "the reviewer does not open the tests" came back
+in three retros after the prose rule; a 23-file pass read only the
+code and said PASS, and in another slice the only medium was in a
+file the previous pass had left unopened). "Read fully" means every
+line: a design read to line 80, a task list sampled, a test file
+known only by running it and its mutants are read in part. Before
+the verdict line, walk the prompt's read-fully list item by item
+against COVERAGE — the design and the ADR included (field lesson:
+three passes of one slice printed PASS_WITH_NOTES with the design,
+the ADR and a DTO of their own lists unread).
 
 Verdict rules: any `critical` or `high` finding ⇒ `BLOCK` (the author
 must fix and re-run verify before archiving). Otherwise an unread file

@@ -45,6 +45,19 @@ numbers (field lesson: "28/34 in the frame, the token stays 40/44"
 was answered one way and reversed at the first look, two sessions
 later).
 
+A sentence of a design, a spec delta or an ADR that says what the
+code does is written from the code at that place, its nouns checked
+one by one against the function it describes: "no new ADR" for a
+change of behavior comes after a `grep` of that behavior's words in
+the ADR directory and quotes what the grep found; "never" or "every"
+about a tool that does not parse its format in full (a scanner, a
+regexp filter) is replaced by the list of places the tool does not
+read (field lesson: three changes in two days took their mediums on
+words, not code — a delta said four refusals are re-read under a lock
+where one is; a design placed a decision inside an ADR whose addendum
+recorded the opposite; "never a silent pass" was written about a line
+scanner that skips fenced blocks).
+
 ## Task list and handoffs
 
 Read before writing a task list (the change's `tasks.md` or
@@ -193,7 +206,17 @@ The review range is frozen as `<first slice commit>^..<end SHA>`:
   words (a fix that changes which rows a count sees takes in every
   condition counting them by another path — a publish gate, a blocker
   counter) — each pass that finds a flaw in the previous fix is paid
-  twice.
+  twice. A finding that corrects a claim (a cost, a bound, a count) is
+  fixed in every place that states it — code comments, proposal,
+  design, the ADR and its registry row — by one `grep` of the claim's
+  words, in one commit (field lesson: a sentence narrowed in the ADR
+  only cost a second delta pass).
+- Before the freeze, list every scenario of the change's spec deltas
+  beside the test row that names it, and every value or number a spec
+  sentence names beside the row that asserts its literal; one without
+  a row is a task before the freeze (field lesson: six of a slice's
+  seven mediums were delta scenarios with no test row, found over
+  four review passes).
 - A reviewer's suggested fix is a hypothesis — validate it with the
   slice's tests before adopting.
 - A doubt an implementing session saw and left (a race window, "is
@@ -208,5 +231,11 @@ The review range is frozen as `<first slice commit>^..<end SHA>`:
   The review task carries the two passes by kind as slots whatever the
   size, plus "mutants: pass A" when they run together in one tree; an
   `INCOMPLETE` pass is followed by a pass over its "Not opened" list.
+  A pass whose COVERAGE shows a file of its read-fully list read in
+  part or not opened counts as `INCOMPLETE` whatever verdict it
+  printed, and the design and the ADR get a slot of their own (a pass
+  C, or job 2 of the delta pass), never the tail of the code or tests
+  list (field lesson: three passes said PASS_WITH_NOTES with the
+  design and the ADR of their lists unread).
   A mutant the reviewer names but could not run is run by the
   reviewing session, its result in the dispositions.

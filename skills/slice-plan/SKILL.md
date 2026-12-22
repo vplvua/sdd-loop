@@ -433,7 +433,16 @@ not a name), its commit and the install command.
    is addressed to the review goes into the reviewer's prompt verbatim
    (field lesson: a window session 1 had seen came back as a medium —
    a fix session of 7.88 USD and a delta pass; another handoff's "check
-   in review" never reached the prompt). A range with both an API and
+   in review" never reached the prompt). Before the freeze the closing
+   session lists every scenario of the change's spec deltas (OpenSpec:
+   each `#### Scenario`) beside the test row that names it, and every
+   value or number a spec sentence names beside the row that asserts
+   its literal; a scenario or a value without a row is a task before
+   the freeze, not a finding for the reviewer (field lesson: six of
+   one slice's seven mediums were delta scenarios with no test row at
+   all, found over four review passes and fixed in a group of their
+   own; elsewhere "bounded at 3 s" stood green at 5 s, and "none
+   merged" had no fixture that could merge). A range with both an API and
    a panel, or past ~60 files, is reviewed in two passes, each with
    its own list of files to read fully. A list holds ~10 files; past
    that, split by KIND before splitting by module — the code against
@@ -454,12 +463,23 @@ not a name), its commit and the install command.
    open the tests" in three retros after the prose rule — a 23-file
    change reviewed by a code-only pass; the slice's only medium in the
    files pass B had left; two passes started together, one ran its
-   tests over the other's mutant). The prompt also lists the
+   tests over the other's mutant). The reviewing session reads the
+   verdict off COVERAGE, not off the word the pass printed: a file of
+   the pass's read-fully list that COVERAGE shows read in part, as
+   diff, only by running it, or not opened makes the pass
+   `INCOMPLETE` whatever it said. The change's design and its ADR get
+   a slot of their own — a pass C, or job 2 of the delta pass, named
+   in its prompt — never the last item of the code or the tests list
+   (field lesson: three passes of one slice said PASS_WITH_NOTES with
+   the design, the ADR and a DTO of their lists unread, and the
+   coverage pass the closing session ran by hand found a stale
+   proposal, a medium; in four slices both passes left the design and
+   the ADR, the tail item, unopened). The prompt also lists the
    paths the reviewing session holds uncommitted (`git status
    --short` — its ledger, matrix, retro notes), so the reviewer does
    not report the author's own documents as a parallel session. The
    reviewer's COVERAGE block
-   (read fully / as diff / not opened, what it ran) goes into the
+   (read fully / as diff or in part / not opened, what it ran) goes into the
    retro, and a file it did not open is not reviewed. A mutant the
    reviewer names under "Mutants not run" (the harness refused the
    edit) is run by the reviewing session — copy aside, mutate, run,
@@ -505,7 +525,13 @@ not a name), its commit and the install command.
    condition counting the same ballots another way; only the delta
    pass found it, as a medium)),
    collected in one command and closed in one commit — not from the
-   finding's words, one word per pass. A fix to a test is checked
+   finding's words, one word per pass. A finding that corrects a
+   CLAIM (a cost, a bound, a count, a "never") is fixed in every
+   place that states it — code comments, proposal, design, the ADR
+   and its registry row — found by one `grep` of the claim's words
+   (field lesson: a narrowed sentence was fixed in the ADR and its
+   registry and stayed in the service's comment, the proposal and the
+   design — a second delta pass and one more reviewer context). A fix to a test is checked
    against two mutants: the one the finding described and one that
    survives a narrower fix. Every mutant runs under a time bound
    (`timeout N …`; macOS has none — `perl -e 'alarm N; exec @ARGV' …`):
